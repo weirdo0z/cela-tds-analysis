@@ -1,0 +1,5 @@
+offset_s,description,matched_sessions,train_sessions,test_sessions,temperature_same_time_MAE_C,temperature_same_time_train_MAE_C,temperature_same_time_test_MAE_C
+7396.0,"user-proposed arithmetic: 25,000 s minus 4.89 h (opposite sign to prior query shift)",12,9,3,0.7325518662280693,0.573567921637427,1.2095036999999966
+25000.0,legacy approximate warm-up offset,12,9,3,0.4719634942307686,0.4022222222222227,0.6811873102564062
+25774.453,endpoint-alignment sensitivity comparator,12,9,3,0.4525108773572673,0.38505615576817653,0.6548750421245396
+42604.0,sign-consistent whole-series shift equivalent to prior T_raw(t - 4.89 h) query,12,9,3,0.10890394583333318,0.11742748333333314,0.08333333333333333
