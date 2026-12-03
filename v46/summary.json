@@ -1,0 +1,66 @@
+{
+  "raw_samples": 1965,
+  "true_samples": 248,
+  "matched_sessions": 12,
+  "training_sessions": 9,
+  "heldout_sessions": 3,
+  "heldout_session_ids": [
+    4,
+    8,
+    12
+  ],
+  "raw_time_offset_s": 42604.0,
+  "temperature_lag_hours": 0,
+  "temperature_deviation_definition": "Temp_C minus trailing time-based rolling mean using only current/past observations",
+  "primary_rolling_window_hours": 24,
+  "temperature_deviation_p95_abs_C": 0.9609636447307855,
+  "outlier_candidates": 2,
+  "best_pseudo_anchor_LOO_beta": -20.0,
+  "best_pseudo_anchor_LOO_MAE": 9.44520049314806,
+  "best_heldout_true_beta": -5.0,
+  "best_heldout_true_MAE": 12.167725501382614,
+  "best_raw_CV_model": "G2_independent_thermal_offset",
+  "best_raw_CV_beta": 5.0,
+  "best_raw_CV_RMSE": 4.228460822120231,
+  "models": {
+    "G1_exponential_baseline": "Raw_hat = B0 + D(t) * S0(t)",
+    "G2_independent_thermal_offset": "Raw_hat = B0 + D(t) * S_beta(t) + beta * DeltaT(t)",
+    "G3_attenuated_thermal_response": "Raw_hat = B0 + D(t) * [S_beta(t) + beta * DeltaT(t)]"
+  },
+  "nested_CV": [
+    {
+      "model": "G1_exponential_baseline",
+      "outer_CV_RMSE": 5.750905658493111,
+      "outer_CV_MAE": 4.385210737513188,
+      "outer_CV_MSE": 33.07291589288808,
+      "outer_CV_R2": 0.5717057296145427,
+      "outer_CV_MAPE_pct": 19.195631563150727,
+      "outer_CV_sMAPE_pct": 18.654234063484157,
+      "beta_selection": "fixed beta=0",
+      "selected_beta_by_outer_fold": "[]"
+    },
+    {
+      "model": "G2_independent_thermal_offset",
+      "outer_CV_RMSE": 4.347865786459265,
+      "outer_CV_MAE": 3.4810603467325905,
+      "outer_CV_MSE": 18.903936897063048,
+      "outer_CV_R2": 0.755194011711517,
+      "outer_CV_MAPE_pct": 15.404903134433024,
+      "outer_CV_sMAPE_pct": 15.322115585211257,
+      "beta_selection": "inner day-block CV within each outer fold",
+      "selected_beta_by_outer_fold": "[5.0, 0.0, 5.0, 5.0, 5.0, 5.0, 0.0, 5.0]"
+    },
+    {
+      "model": "G3_attenuated_thermal_response",
+      "outer_CV_RMSE": 5.406355277540659,
+      "outer_CV_MAE": 4.167606254734404,
+      "outer_CV_MSE": 29.228677386991738,
+      "outer_CV_R2": 0.6214886193785688,
+      "outer_CV_MAPE_pct": 18.477959459404605,
+      "outer_CV_sMAPE_pct": 17.933978533086744,
+      "beta_selection": "inner day-block CV within each outer fold",
+      "selected_beta_by_outer_fold": "[30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0]"
+    }
+  ],
+  "note": "Beta candidates and pseudo-truth are exploratory. The heldout True sample is only 3 sessions; Raw CV is conditional on the training-session pseudo-truth."
+}
